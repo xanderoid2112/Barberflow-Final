@@ -1,0 +1,124 @@
+<div class="superadmin-top-bar">
+  <button class="btn-guardar" (click)="mostrarModalNuevaBarberia = true">
+    ➕ Añadir Nueva Barbería
+  </button>
+</div>
+
+<div class="lista-container">
+  <div class="lista-header">
+    <div class="lista-header-left">
+      <span class="lista-icon">👑</span>
+      <span class="lista-title">Control Global de Barberías (SuperAdmin)</span>
+    </div>
+    <span class="badge-total">Total: {{ barberias().length }}</span>
+  </div>
+
+  <table class="lista-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre del Local</th>
+        <th>Dirección</th>
+        <th>Estado/Categoría</th>
+        <th>Acciones Globales</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (b of barberias(); track b.id) {
+        <tr>
+          <td>#{{ b.id }}</td>
+          <td style="font-weight: bold; color: #39ff14;">{{ b.nombre }}</td>
+          <td>{{ b.direccion || 'Sin configurar' }}</td>
+          <td>{{ b.categoria || 'Sin configurar' }}</td>
+          <td class="acciones">
+            <button class="btn-ver-horario" (click)="abrirModalAdmins(b)">👥 Gestionar Admins</button>
+            <button class="btn-delete" title="Eliminar Barbería" (click)="eliminarBarberia(b.id)" style="margin-left: 10px;">🗑️ Eliminar Sucursal</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (mostrarModalNuevaBarberia) {
+  <div class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>➕ Nueva Barbería (Carcasa)</h2>
+        <button class="btn-cerrar-modal" (click)="mostrarModalNuevaBarberia = false">✖</button>
+      </div>
+      <div class="modal-body form-body">
+        <p style="color: #aaa; margin-bottom: 20px;">Se creará un local en blanco. Asigna los datos del primer administrador que se encargará de llenarla.</p>
+        
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">Nombre del Admin</label>
+            <input type="text" class="field-input" [(ngModel)]="nuevoAdminObj.adminNombre">
+          </div>
+          <div class="form-field">
+            <label class="field-label">Email de Acceso</label>
+            <input type="email" class="field-input" [(ngModel)]="nuevoAdminObj.adminEmail">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">Contraseña</label>
+            <input type="text" class="field-input" [(ngModel)]="nuevoAdminObj.adminPassword">
+          </div>
+          <div class="form-field">
+            <label class="field-label">Teléfono</label>
+            <input type="text" class="field-input" [(ngModel)]="nuevoAdminObj.adminTelefono">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-guardar" (click)="crearNuevaBarberia()">Crear Barbería y Admin</button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (mostrarModalGestionAdmins) {
+  <div class="modal-overlay">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h2>👥 Admins de: {{ barberiaSeleccionada?.nombre }}</h2>
+        <button class="btn-cerrar-modal" (click)="mostrarModalGestionAdmins = false">✖</button>
+      </div>
+      <div class="modal-body form-body">
+        
+        <table class="lista-table modal-table-dark" style="margin-bottom: 20px;">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th style="text-align: center;">Quitar Acceso</th>
+            </tr>
+          </thead>
+          <tbody>
+           @for (admin of adminsDeBarberiaSeleccionada(); track admin.id) {
+  <tr>
+    <td>{{ admin.nombre }}</td>
+    <td>{{ admin.email }}</td>
+    <td style="text-align: center;">
+      <button class="btn-delete" (click)="eliminarAdmin(admin.id)">❌</button>
+    </td>
+  </tr>
+}
+          </tbody>
+        </table>
+
+        <div class="form-divider"></div>
+        <h3 style="color: #39ff14; margin-bottom: 10px;">Añadir nuevo Administrador a este local</h3>
+        
+        <div class="add-admin-row">
+          <input type="text" class="field-input" placeholder="Nombre" [(ngModel)]="nuevoAdminObj.adminNombre">
+          <input type="email" class="field-input" placeholder="Email" [(ngModel)]="nuevoAdminObj.adminEmail">
+          <input type="text" class="field-input" placeholder="Contraseña" [(ngModel)]="nuevoAdminObj.adminPassword">
+          <button class="btn-guardar" (click)="agregarAdminExtra()">Añadir</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

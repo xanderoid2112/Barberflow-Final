@@ -1,0 +1,49 @@
+@import '../dashboard-admin/gestion-empleados/admin-forms.css';
+
+.superadmin-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+/* Modificación para que la tabla dentro del modal oscuro tenga letras claras */
+.modal-table-dark th {
+  color: white !important;
+  background-color: transparent !important; /* ¡Esta es la línea mágica que quita el bloque blanco! */
+  border-bottom: 1px solid #4a5568 !important; /* Le ponemos una línea sutil abajo para separar */
+}
+
+.modal-table-dark td {
+  color: #e2e8f0 !important; /* Gris claro */
+}
+
+/* Fila de inputs para agregar un nuevo administrador rápido */
+.add-admin-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-admin-row .field-input {
+  flex: 1;
+  min-width: 150px; /* Evita que se aplasten en pantallas pequeñas */
+}
+.modal-table-dark tbody tr:hover {
+  background-color: #2d3748 !important; /* Un gris oscuro elegante */
+}
+
+.modal-table-dark tbody tr:hover td {
+  background-color: transparent !important; 
+  color: white !important; /* Mantenemos el texto brillando */
+}
+/* Mejora el contraste de las etiquetas y textos dentro del modal oscuro */
+.modal-content .field-label {
+  color: #f1f5f9 !important; /* Blanco suave */
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.modal-content .modal-body p {
+  color: #cbd5e1 !important; /* Gris claro mucho más legible */
+}

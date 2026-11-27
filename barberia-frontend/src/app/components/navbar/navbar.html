@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <div class="brand-text">BarberFlow</div>
+  
+ <ul class="navbar-links">
+    
+    @if (rolUsuario === 'SUPERADMIN') {
+      <li><a routerLink="/dashboard-superadmin" class="nav-link">👑 Panel Global</a></li>
+      }
+    @else if (rolUsuario === 'ADMIN') {
+      <li><a routerLink="/dashboard-admin" class="nav-link">Panel Principal</a></li>
+      <li><a routerLink="/gestion-empleados" class="nav-link">👥 Empleados</a></li>
+      <li><a routerLink="/gestion-productos" class="nav-link">📦 Productos</a></li>
+    } 
+    @else if (rolUsuario === 'BARBERO') {
+      <li><a routerLink="/gestion-citas" class="nav-link">📅 Mis Turnos</a></li>
+    } 
+    @else {
+      <li><a routerLink="/home" class="nav-link">Inicio</a></li>
+      <li><a routerLink="/home" fragment="nosotros" class="nav-link">Nosotros</a></li>
+      <li><a routerLink="/home" fragment="tendencias" class="nav-link">Tendencias</a></li>
+      <li><a routerLink="/home" fragment="unete" class="nav-link">Unete</a></li>
+      <li><a routerLink="/barberias" class="nav-link">Barberias</a></li>
+      
+      @if (isLoggedIn) {
+        <li><a routerLink="/mis-citas" class="nav-link">Mis citas</a></li>
+        <li><a routerLink="/dashboard-cliente" class="nav-link">Mis datos</a></li>
+      }
+    }
+    
+  </ul>
+
+<div class="user-actions">
+    @if (isLoggedIn) {
+      <span class="user-greeting">👋 Hola, {{ nombreUsuario }}</span>
+      <button (click)="cerrarSesion()" class="btn-login btn-logout">Cerrar sesión</button>
+    } @else {
+      <button routerLink="/login" class="btn-login">Iniciar sesión</button>
+    }
+  </div>
+</nav>

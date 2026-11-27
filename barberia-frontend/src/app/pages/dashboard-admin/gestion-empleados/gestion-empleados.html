@@ -1,0 +1,190 @@
+
+<div class="form-card">
+  <div class="form-card-header">
+    <span class="form-icon">✂️</span>
+    <div>
+      <h1 class="form-title">Gestión de Empleados</h1>
+      <p class="form-subtitle">Registrar nuevos barberos del sistema</p>
+    </div>
+  </div>
+
+  <div class="form-subsection-title">
+    <span class="field-icon">👤</span> Perfil y Acceso
+  </div>
+
+  <div class="form-body">
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label"><span class="field-icon">👤</span> Nombre Completo</label>
+        <input type="text" class="field-input" [(ngModel)]="empleadoActual.nombre" placeholder="Ej. Carlos Perez" />
+      </div>
+      <div class="form-field">
+        <label class="field-label"><span class="field-icon">✉️</span> Email de acceso</label>
+        <input type="email" class="field-input" [(ngModel)]="empleadoActual.email" placeholder="carlos@barber.com" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label"><span class="field-icon">🔒</span> Contraseña provisional</label>
+        <input type="text" class="field-input" [(ngModel)]="empleadoActual.password" placeholder="123456" />
+      </div>
+      <div class="form-field">
+        <label class="field-label"><span class="field-icon">📱</span> Celular</label>
+        <input type="text" class="field-input" [(ngModel)]="empleadoActual.telefono" placeholder="999..." />
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+<div class="form-subsection-title">
+      <span class="field-icon">💼</span> Perfil Profesional
+    </div>
+
+    <div class="form-row">
+      <div class="form-field full-width">
+        <label class="field-label"><span class="field-icon">⭐</span> Especialidad</label>
+        <input type="text" class="field-input" [(ngModel)]="empleadoActual.especialidad" placeholder="Ej. Fade & Diseños" />
+      </div>
+    </div>
+
+    <div class="form-field full-width">
+      <label class="field-label"><span class="field-icon">📅</span> Horario de Trabajo</label>
+      <button type="button" class="btn-abrir-horarios" (click)="mostrarModalHorarios = true">
+        Configurar Horarios Semanales 
+        <span class="badge-contador" *ngIf="contarHorariosTotal() > 0">{{ contarHorariosTotal() }} turnos asignados</span>
+      </button>
+    </div>
+
+    <div class="form-field full-width" style="margin-top: 15px;">
+      <textarea class="field-textarea" [(ngModel)]="empleadoActual.descripcion" placeholder="💬 Breve descripción del barbero..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-limpiar" (click)="limpiarFormulario()">↺ Limpiar</button>
+    <button class="btn-guardar" (click)="guardarEmpleado()">
+  {{ empleadoActual.id ? '💾 Guardar Cambios' : '📤 Registrar Barbero' }}
+</button>
+    </div>
+  </div>
+</div>
+
+@if (mostrarModalHorarios) {
+  <div class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📅 Selector de Horarios</h2>
+        <button class="btn-cerrar-modal" (click)="mostrarModalHorarios = false">✖</button>
+      </div>
+      
+      <div class="modal-body">
+        @for (dia of diasSemana; track dia) {
+          <div class="dia-bloque">
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+              <h3 class="dia-titulo" style="margin-bottom: 0;">{{ dia }}</h3>
+              
+              @if (dia === 'Lunes') {
+                <button type="button" class="btn-copiar-lunes" (click)="copiarHorarioLunes()">
+                  📋 Repetir a toda la semana
+                </button>
+              }
+            </div>
+            <div class="horas-grid">
+              @for (hora of horasDisponibles; track hora) {
+                <button type="button" 
+                        class="btn-hora" 
+                        [class.selected]="esHorarioSeleccionado(dia, hora)"
+                        (click)="toggleHorario(dia, hora)">
+                  {{ hora }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-guardar" (click)="mostrarModalHorarios = false">Confirmar Horarios</button>
+      </div>
+    </div>
+  </div>
+}
+
+
+<div class="lista-container">
+  <div class="lista-header">
+    <div class="lista-header-left">
+      <span class="lista-icon">👥</span>
+      <span class="lista-title">Barberos en tu sucursal</span>
+    </div>
+    <span class="badge-total badge-total-dark">Total: {{ empleadosLista().length }}</span>
+  </div>
+
+  <table class="lista-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Especialidad</th>
+        <th>Email de Acceso</th>
+        <th>Celular</th>
+        <th>Horarios</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (empleado of empleadosLista(); track empleado.id) {
+        <tr>
+          <td>#{{ empleado.id }}</td>
+          <td style="font-weight: bold;">{{ empleado.nombre }}</td>
+          <td>{{ empleado.especialidad }}</td>
+          
+          <td><a [href]="'mailto:' + empleado.usuario?.email" class="email-link">{{ empleado.usuario?.email }}</a></td>
+          <td>{{ empleado.usuario?.telefono }}</td>
+          
+         <td>
+            <button class="btn-ver-horario" (click)="verHorarios(empleado)">
+              📅 Ver Horarios
+            </button>
+          </td>
+          
+          <td class="acciones">
+            <button class="btn-edit" title="Editar Perfil" (click)="editarEmpleado(empleado)">✏️</button>
+            <button class="btn-delete" title="Eliminar Barbero" (click)="eliminarEmpleado(empleado.id)">🗑️</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
+            Aún no hay barberos registrados en esta sucursal.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (mostrarModalVerHorarios) {
+  <div class="modal-overlay">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2>📅 Horarios de {{ barberoViendo }}</h2>
+        <button class="btn-cerrar-modal" (click)="mostrarModalVerHorarios = false">✖</button>
+      </div>
+      
+      <div class="modal-body">
+        @for (dia of diasSemana; track dia) {
+          @if (horariosViendo[dia].length > 0) {
+            <div class="dia-bloque" style="border-bottom: none; margin-bottom: 15px; padding-bottom: 0;">
+              <h3 class="dia-titulo" style="font-size: 1rem; margin-bottom: 8px;">{{ dia }}</h3>
+              <div class="horas-grid">
+                @for (hora of horariosViendo[dia]; track hora) {
+                  <span class="badge-hora-read">{{ hora }}</span>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,63 @@
+<div class="form-card" style="margin-top: 2rem;">
+  <div class="form-card-header">
+    <span class="form-icon">🏪</span>
+    <div>
+      <h1 class="form-title">Perfil de la Barbería</h1>
+      <p class="form-subtitle">Edita la información pública que verán tus clientes</p>
+    </div>
+  </div>
+
+  <div class="form-body">
+    
+    <div class="form-field full-width" style="text-align: center; margin-bottom: 20px;">
+      <label class="field-label" style="text-align: left;"><span class="field-icon">📸</span> Foto Principal de la Sucursal</label>
+      
+      <div style="margin: 15px 0;">
+        <img [src]="barberiaActual.imagen || '/assets/barberias/barbershop.jpg'" 
+             alt="Fachada" 
+             style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; border: 2px dashed #4a5568;">
+      </div>
+      
+      <input type="file" class="field-input" (change)="onFileSelected($event)" accept="image/*" />
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label"><span class="field-icon">💈</span> Nombre de la Sucursal</label>
+        <input type="text" class="field-input" [(ngModel)]="barberiaActual.nombre" />
+      </div>
+      <div class="form-field">
+        <label class="field-label"><span class="field-icon">📞</span> Teléfono Principal</label>
+        <input type="text" class="field-input" [(ngModel)]="barberiaActual.telefono" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field full-width">
+        <label class="field-label"><span class="field-icon">📍</span> Dirección Completa</label>
+        <input type="text" class="field-input" [(ngModel)]="barberiaActual.direccion" />
+      </div>
+    </div>
+
+  <div class="form-field full-width">
+      <label class="field-label"><span class="field-icon">🏷️</span> Categorías de la Sucursal</label>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+        <label style="cursor: pointer;"><input type="checkbox" [(ngModel)]="categoriasChecks.hombres"> Hombres</label>
+        <label style="cursor: pointer;"><input type="checkbox" [(ngModel)]="categoriasChecks.mujeres"> Mujeres</label>
+        <label style="cursor: pointer;"><input type="checkbox" [(ngModel)]="categoriasChecks.ninos"> Niños</label>
+        <label style="cursor: pointer;"><input type="checkbox" [(ngModel)]="categoriasChecks.express"> Express</label>
+        <label style="cursor: pointer;"><input type="checkbox" [(ngModel)]="categoriasChecks.premium"> Premium</label>
+        <label style="cursor: pointer;"><input type="checkbox" [(ngModel)]="categoriasChecks.barrio"> Barrio</label>
+      </div>
+    </div>
+
+    <div class="form-field full-width" style="margin-top: 15px;">
+      <label class="field-label"><span class="field-icon">💬</span> Descripción del Local</label>
+      <textarea class="field-textarea" [(ngModel)]="barberiaActual.descripcion" rows="4"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-guardar" (click)="guardarCambios()" style="width: 100%;">💾 Guardar Cambios del Perfil</button>
+    </div>
+  </div>
+</div>

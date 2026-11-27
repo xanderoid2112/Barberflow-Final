@@ -1,0 +1,109 @@
+====================================================================
+              GUIA DE INSTALACION Y EJECUCION - BARBERFLOW
+====================================================================
+
+Este proyecto consta de dos partes que deben ejecutarse al mismo 
+tiempo en terminales separadas:
+  1. Backend (Java / Spring Boot)  -> Puerto 8080
+  2. Frontend (Angular)            -> Puerto 4200
+  3. Base de Datos (MySQL)         -> Puerto 3306
+
+--------------------------------------------------------------------
+1. REQUISITOS PREVIOS
+--------------------------------------------------------------------
+Asegurate de tener instalado lo siguiente en tu computadora:
+  - Java JDK 21 (o superior) con la variable de entorno JAVA_HOME.
+  - Node.js (version LTS recomendada).
+  - MySQL Server 8.0+ y MySQL Workbench.
+  - Visual Studio Code (recomendado).
+
+--------------------------------------------------------------------
+2. CONFIGURACION DE LA BASE DE DATOS (MYSQL)
+--------------------------------------------------------------------
+1. Abre MySQL Workbench e inicia sesion en tu servidor local 
+   (Local instance MySQL80).
+2. En una nueva pestana de consulta (Query), ejecuta el siguiente 
+   comando para crear la base de datos vacia:
+
+      CREATE DATABASE IF NOT EXISTS barberia_db;
+
+   (No necesitas crear las tablas manualmente; Spring Boot las 
+   generara automaticamente al iniciar).
+
+3. Verifica la contrasena de MySQL en el backend:
+   Abre el archivo:
+   barberflow/src/main/resources/application.properties
+
+   Asegurate de que "spring.datasource.username" y 
+   "spring.datasource.password" coincidan con tu usuario (root) y 
+   la contrasena que configuraste al instalar MySQL.
+
+--------------------------------------------------------------------
+3. EJECUTAR EL BACKEND (SPRING BOOT)
+--------------------------------------------------------------------
+1. Abre la carpeta del backend ("barberflow") en Visual Studio Code.
+2. Abre una terminal (Ctrl + `) y ejecuta:
+
+      .\mvnw spring-boot:run
+
+   (Si usas Mac/Linux, usa: ./mvnw spring-boot:run)
+
+3. Espera a que compile. Cuando veas el mensaje:
+   "Started BarberflowApplication"
+   significa que el servidor ya esta corriendo en http://localhost:8080
+
+* IMPORTANTE: Deja esta terminal abierta mientras uses el sistema.
+
+--------------------------------------------------------------------
+4. EJECUTAR EL FRONTEND (ANGULAR)
+--------------------------------------------------------------------
+1. Abre la carpeta del frontend ("barberia-frontend") en una 
+   ventana nueva de Visual Studio Code.
+2. Abre una terminal e instala las dependencias (solo la primera vez):
+
+      npm install
+
+3. Inicia la aplicacion web:
+
+      npm start
+
+4. Cuando termine de compilar, abre tu navegador y entra a:
+
+      http://localhost:4200
+
+--------------------------------------------------------------------
+5. CREAR UN USUARIO SUPERADMIN (ACCESO GLOBAL)
+--------------------------------------------------------------------
+Como el sistema encripta las contrasenas con BCrypt, sigue estos 
+pasos para crear tu cuenta de SuperAdmin:
+
+1. Con el backend y frontend corriendo, entra a:
+   http://localhost:4200/registro
+2. Registra una cuenta normal con tu correo y contrasena.
+3. Abre MySQL Workbench y ejecuta el siguiente script (reemplaza 
+   el correo por el que acabas de registrar):
+
+      USE barberia_db;
+      UPDATE usuarios SET rol = 'SUPERADMIN' WHERE email = 'tu_correo@gmail.com';
+
+4. Cierra sesion en la web y vuelve a iniciar sesion. Ya tendras 
+   acceso al Panel Global para crear barberias y administradores.
+
+--------------------------------------------------------------------
+6. SOLUCION DE PROBLEMAS COMUNES (WINDOWS)
+--------------------------------------------------------------------
+* Error "JAVA_HOME environment variable is not defined correctly":
+  - Busca "Editar las variables de entorno del sistema" en Windows.
+  - En Variables del sistema, crea una nueva variable llamada:
+    JAVA_HOME
+  - Como valor, pega la ruta de tu JDK (ej: C:\Program Files\Java\jdk-21).
+  - Cierra y vuelve a abrir VS Code.
+
+* Error rojo en PowerShell al usar "npm" (PSSecurityException / 
+  ejecucion de scripts deshabilitada):
+  - Ejecuta este comando en la terminal de VS Code y presiona "S":
+    Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+* Error "ERR_CONNECTION_REFUSED" al intentar registrarse o ver datos:
+  - Verifica que la terminal del backend (Spring Boot) siga abierta 
+    y corriendo sin errores en el puerto 8080.

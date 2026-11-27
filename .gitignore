@@ -1,0 +1,15 @@
+# Frontend (Angular)
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Backend (Spring Boot / Maven)
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
+
+# IDEs y Sistema
+**/.vscode/
+**/.idea/
+*.log
+.DS_Store
+Thumbs.db
